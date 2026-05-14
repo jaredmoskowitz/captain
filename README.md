@@ -17,7 +17,7 @@
 
 # Captain
 
-**A pirate-guided state machine for executing any complex multi-step task in Claude Code.**
+**A pirate-guided state machine for executing any complex multi-step task in Claude Code or Cursor CLI.**
 
 Captain turns your implementation plan into a structured voyage: lettered nodes on an ASCII helm, human-in-the-loop gates where you choose them, and a git checkpoint at every port so you can always sail back.
 
@@ -25,7 +25,7 @@ Captain turns your implementation plan into a structured voyage: lettered nodes 
 
 ## Why It Exists
 
-Complex tasks in Claude Code tend to go sideways in predictable ways:
+Complex tasks with AI coding agents tend to go sideways in predictable ways:
 
 - The agent charges ahead and you lose track of where things stand
 - Something breaks in step 4 and you have no clean way to roll back to step 2
@@ -40,10 +40,16 @@ Captain solves all of that. Every plan becomes a voyage. Every step is a node on
 
 ### 1. Invoke Captain
 
-In any Claude Code session with a plan ready:
+In any Claude Code or Cursor CLI session with a plan ready:
 
+**Claude Code:**
 ```
 /captain
+```
+
+**Cursor CLI:**
+```
+@captain
 ```
 
 No plan yet? First Mate will either help you write one or parse whatever you have.
@@ -191,9 +197,11 @@ If First Mate can't fix it automatically, it escalates to a HITL gate regardless
 
 ## Setup
 
-This directory is a dedicated Claude Code workspace for running Captain voyages. The `.claude/settings.local.json` is pre-configured with the permissions Captain needs.
+This directory is a dedicated workspace for running Captain voyages. The `.claude/settings.local.json` is pre-configured with the permissions Captain needs when running in Claude Code.
 
-To use Captain, open this directory in Claude Code and invoke `/captain`.
+**Claude Code:** Open this directory and invoke `/captain`.
+
+**Cursor CLI:** Open this directory and use `@captain` or paste the Captain skill prompt directly into the chat.
 
 ---
 
